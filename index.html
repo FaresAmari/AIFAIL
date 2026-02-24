@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Reality Check • Newsletter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFB40C;
+    --gold-light: #FFD16B;
+    --gold-dark: #E09800;
+    --purple: #7A2BCB;
+    --purple-light: #9B4EE8;
+    --purple-dark: #5A1A9A;
+    --purple-deep: #2D0A5A;
+    --white: #FFFFFF;
+    --off-white: #FAF8FF;
+    --text-dark: #1A0A2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--purple-deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #4A1A8A 0%, var(--purple-deep) 70%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,180,12,0.15) 0%, transparent 70%);
+    top: -100px; left: -100px;
+    animation: float1 8s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(122,43,203,0.3) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+    animation: float2 10s ease-in-out infinite;
+  }
+
+  @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,30px)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,40px)} }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(255,180,12,0.1);
+    border: 1px solid rgba(255,180,12,0.3);
+    padding: 0.4rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    display: inline-block;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .hero-title span.gold {
+    color: var(--gold);
+    font-style: italic;
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.7);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-stat-bar {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.2);
+    align-self: center;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.4);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,180,12,0.6), transparent);
+  }
+
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    padding: 5rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.7);
+    max-width: 680px;
+  }
+
+  /* ── EXECUTIVE SUMMARY ── */
+  .exec-summary {
+    background: linear-gradient(135deg, rgba(122,43,203,0.3) 0%, rgba(45,10,90,0.8) 100%);
+    border: 1px solid rgba(255,180,12,0.2);
+    border-radius: 24px;
+    padding: 4rem;
+    margin: 3rem auto;
+    max-width: 1100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exec-summary::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    color: rgba(255,180,12,0.04);
+    position: absolute;
+    top: -4rem;
+    left: 1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .exec-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--white);
+    margin-bottom: 2.5rem;
+    border-left: 4px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+
+  .exec-points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .exec-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .exec-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 0.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px rgba(255,180,12,0.5);
+  }
+
+  .exec-point p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ── BIG STATS SECTION ── */
+  .stats-bg {
+    background: linear-gradient(180deg, var(--purple-deep) 0%, #1A0840 100%);
+    padding: 5rem 2rem;
+  }
+
+  .stats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .stat-card {
+    background: linear-gradient(135deg, rgba(122,43,203,0.2) 0%, rgba(122,43,203,0.05) 100%);
+    border: 1px solid rgba(122,43,203,0.4);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,180,12,0.5);
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+  }
+
+  .stat-card.danger::after { background: linear-gradient(90deg, #E53E3E, #FC8181); }
+  .stat-card.warn::after { background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); }
+  .stat-card.success::after { background: linear-gradient(90deg, #38A169, #68D391); }
+
+  .stat-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-card.danger .stat-big { color: #FC8181; }
+  .stat-card.warn .stat-big { color: var(--gold); }
+  .stat-card.success .stat-big { color: #68D391; }
+
+  .stat-card-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-card-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── BAR CHART ── */
+  .chart-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  .chart-container {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bar-row:last-child { margin-bottom: 0; }
+
+  .bar-label {
+    width: 180px;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.7);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .bar-track {
+    flex: 1;
+    height: 36px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    animation: growBar 1.5s ease both;
+    transform-origin: left;
+  }
+
+  @keyframes growBar { from{width:0!important} }
+
+  .bar-fill.red { background: linear-gradient(90deg, #C53030, #E53E3E); }
+  .bar-fill.orange { background: linear-gradient(90deg, #C05621, #ED8936); }
+  .bar-fill.amber { background: linear-gradient(90deg, var(--gold-dark), var(--gold)); }
+  .bar-fill.green { background: linear-gradient(90deg, #276749, #38A169); }
+
+  /* ── HYPE CYCLE ── */
+  .hype-section {
+    background: linear-gradient(135deg, #1A0840 0%, #2D0A5A 100%);
+    padding: 5rem 2rem;
+  }
+
+  .hype-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hype-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    height: 260px;
+    margin: 3rem 0 2rem;
+    position: relative;
+  }
+
+  .hype-chart::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 5%; right: 5%;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .hype-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .hype-bar {
+    width: 70%;
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    transition: opacity 0.3s;
+  }
+
+  .hype-bar:hover { opacity: 0.8; }
+
+  .hype-bar-label {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .hype-bar-label strong {
+    display: block;
+    color: var(--white);
+    font-size: 0.75rem;
+  }
+
+  .here-badge {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #E53E3E;
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(229,62,62,0.4)} 50%{box-shadow:0 0 0 8px rgba(229,62,62,0)} }
+
+  /* ── TABLE ── */
+  .table-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .styled-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 2.5rem;
+  }
+
+  .styled-table thead th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 0.75rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,180,12,0.2);
+  }
+
+  .styled-table tbody tr {
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+
+  .styled-table tbody tr:hover {
+    background: rgba(122,43,203,0.2);
+  }
+
+  .styled-table tbody td {
+    padding: 1.1rem 1.5rem;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+    vertical-align: middle;
+  }
+
+  .styled-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--white);
+    border-radius: 8px 0 0 8px;
+  }
+
+  .styled-table tbody td:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .badge-red { background: rgba(229,62,62,0.2); color: #FC8181; border: 1px solid rgba(229,62,62,0.4); }
+  .badge-amber { background: rgba(255,180,12,0.1); color: var(--gold); border: 1px solid rgba(255,180,12,0.3); }
+  .badge-gray { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+
+  /* ── LIMITATIONS GRID ── */
+  .limits-grid {
+    max-width: 1100px;
+    margin: 2.5rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .limit-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+  }
+
+  .limit-card:hover {
+    background: rgba(122,43,203,0.15);
+    border-color: rgba(122,43,203,0.4);
+    transform: translateY(-2px);
+  }
+
+  .limit-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .limit-icon.red { background: rgba(229,62,62,0.15); }
+  .limit-icon.amber { background: rgba(255,180,12,0.12); }
+  .limit-icon.orange { background: rgba(237,137,54,0.15); }
+  .limit-icon.gray { background: rgba(255,255,255,0.08); }
+
+  .limit-card h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .limit-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .limit-card ul li {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    padding: 0.3rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .limit-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── SUCCESS SECTION ── */
+  .success-section {
+    background: linear-gradient(135deg, #1A0840 0%, rgba(45,10,90,0.5) 100%);
+    padding: 5rem 2rem;
+  }
+
+  .success-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .success-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .success-card {
+    background: linear-gradient(135deg, rgba(56,161,105,0.1) 0%, rgba(56,161,105,0.03) 100%);
+    border: 1px solid rgba(56,161,105,0.25);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .success-card:hover {
+    background: linear-gradient(135deg, rgba(56,161,105,0.2) 0%, rgba(56,161,105,0.05) 100%);
+    transform: translateY(-3px);
+    border-color: rgba(56,161,105,0.5);
+  }
+
+  .success-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #68D391;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .success-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-card p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+
+  .success-result-bar {
+    background: linear-gradient(135deg, rgba(255,180,12,0.1) 0%, rgba(255,180,12,0.03) 100%);
+    border: 1px solid rgba(255,180,12,0.3);
+    border-radius: 16px;
+    padding: 2rem 3rem;
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .result-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .result-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .result-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .result-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(255,180,12,0.2);
+  }
+
+  /* ── MYTHS TABLE ── */
+  .myths-grid {
+    max-width: 1100px;
+    margin: 2.5rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .myth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .myth-side {
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .myth-side.myth {
+    background: rgba(229,62,62,0.08);
+    border: 1px solid rgba(229,62,62,0.2);
+    border-radius: 12px 0 0 12px;
+  }
+
+  .myth-side.reality {
+    background: rgba(56,161,105,0.07);
+    border: 1px solid rgba(56,161,105,0.2);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .myth-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #FC8181;
+  }
+
+  .reality-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #68D391;
+  }
+
+  .myth-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--white);
+  }
+
+  .reality-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  /* ── MATURITY MATRIX ── */
+  .matrix-section {
+    background: linear-gradient(135deg, #1A0840 0%, var(--purple-deep) 100%);
+    padding: 5rem 2rem;
+  }
+
+  .matrix-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    aspect-ratio: 1.6/1;
+  }
+
+  .matrix-cell {
+    border-radius: 16px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .matrix-cell:hover { transform: scale(1.02); }
+
+  .matrix-cell.q1 {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .matrix-cell.q2 {
+    background: rgba(237,137,54,0.08);
+    border: 1px solid rgba(237,137,54,0.25);
+  }
+
+  .matrix-cell.q3 {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .matrix-cell.q4 {
+    background: linear-gradient(135deg, rgba(56,161,105,0.12) 0%, rgba(56,161,105,0.03) 100%);
+    border: 2px solid rgba(56,161,105,0.4);
+  }
+
+  .matrix-cell h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .matrix-cell p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  .matrix-cell .mc-pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 0.75rem;
+  }
+
+  .q1 .mc-pct { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); }
+  .q2 .mc-pct { background: rgba(237,137,54,0.15); color: #ED8936; }
+  .q3 .mc-pct { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.35); }
+  .q4 .mc-pct { background: rgba(56,161,105,0.2); color: #68D391; }
+
+  .matrix-axes {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .axis-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* ── ROADMAP ── */
+  .roadmap-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  .roadmap-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+    position: relative;
+  }
+
+  .roadmap-steps::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--purple), var(--gold));
+    z-index: 0;
+  }
+
+  .step-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s;
+  }
+
+  .step-card:hover {
+    background: rgba(122,43,203,0.15);
+    border-color: rgba(122,43,203,0.4);
+    transform: translateY(-4px);
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+
+  .step-card h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-card p {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+
+  /* ── CONCLUSION ── */
+  .conclusion-section {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple-deep) 100%);
+    padding: 6rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conclusion-section::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(255,180,12,0.08) 0%, transparent 60%);
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .conclusion-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .conclusion-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .conclusion-tagline span { color: var(--gold); font-style: italic; }
+
+  .conclusion-body {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .conclusion-points {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: left;
+    margin-bottom: 3rem;
+  }
+
+  .conclusion-point {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .conclusion-point p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+  }
+
+  .final-line {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--gold);
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,180,12,0.2);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: rgba(0,0,0,0.5);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 2;
+  }
+
+  /* ── DIVIDERS ── */
+  .gold-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+  }
+
+  .divider-center {
+    margin: 1.5rem auto;
+  }
+
+  /* ── COST SECTION ── */
+  .cost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .cost-card {
+    background: rgba(122,43,203,0.1);
+    border: 1px solid rgba(122,43,203,0.3);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .cost-card:hover {
+    border-color: rgba(255,180,12,0.4);
+    background: rgba(122,43,203,0.2);
+    transform: translateY(-3px);
+  }
+
+  .cost-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .cost-range {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .cost-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── ROI TIMELINE ── */
+  .roi-timeline {
+    display: flex;
+    gap: 0;
+    margin-top: 2.5rem;
+    position: relative;
+  }
+
+  .roi-timeline::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(122,43,203,0.5), rgba(255,180,12,0.8), rgba(56,161,105,0.8));
+  }
+
+  .roi-node {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .roi-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    z-index: 1;
+    position: relative;
+  }
+
+  .roi-dot.d1 { background: var(--purple-light); box-shadow: 0 0 12px rgba(122,43,203,0.6); }
+  .roi-dot.d2 { background: var(--gold); box-shadow: 0 0 12px rgba(255,180,12,0.6); }
+  .roi-dot.d3 { background: #68D391; box-shadow: 0 0 12px rgba(56,161,105,0.6); }
+
+  .roi-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.25rem;
+    width: 85%;
+  }
+
+  .roi-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .roi-node:nth-child(1) .roi-period { color: var(--purple-light); }
+  .roi-node:nth-child(2) .roi-period { color: var(--gold); }
+  .roi-node:nth-child(3) .roi-period { color: #68D391; }
+
+  .roi-desc {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .myth-row { grid-template-columns: 1fr; }
+    .myth-side.myth { border-radius: 12px 12px 0 0; }
+    .myth-side.reality { border-radius: 0 0 12px 12px; }
+    .matrix-grid { aspect-ratio: auto; }
+    .roadmap-steps::before { display: none; }
+    .roi-timeline { flex-direction: column; gap: 1.5rem; }
+    .roi-timeline::before { display: none; }
+    .roi-node { flex-direction: row; text-align: left; gap: 1rem; }
+    .roi-box { width: 100%; }
+    .bar-label { width: 120px; font-size: 0.75rem; }
+    .hero-stat-bar { gap: 1rem; }
+    .hero-divider { height: 40px; }
+    .success-result-bar { flex-direction: column; gap: 1rem; }
+    .result-divider { width: 50px; height: 1px; }
+    .exec-summary { padding: 2.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">AI Reality Check • February 2026</div>
+  <h1 class="hero-title">
+    Why A.I.<br>
+    <span class="gold">Is Failing</span>
+  </h1>
+  <p class="hero-subtitle">And why the most important thing you can do right now is have patience. A deep dive into the gap between hype and reality.</p>
+  <div class="hero-stat-bar">
+    <div class="hero-stat">
+      <span class="hero-stat-num">95%</span>
+      <span class="hero-stat-label">Pilots Fail</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">56%</span>
+      <span class="hero-stat-label">Zero ROI</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5%</span>
+      <span class="hero-stat-label">Succeed</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">2030+</span>
+      <span class="hero-stat-label">Real AGI</span>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ── EXECUTIVE SUMMARY ── -->
+<div style="background: linear-gradient(180deg, var(--purple-deep) 0%, #1A0840 100%); padding: 1rem 2rem 0;">
+  <div class="exec-summary">
+    <p class="exec-quote">"95% of enterprise AI pilots are failing to reach production — and it's not the technology's fault."</p>
+    <div class="exec-points">
+      <div class="exec-point">
+        <div class="exec-dot"></div>
+        <p>The gap between AI hype and reality has reached critical mass in 2026, pushing the industry into the Trough of Disillusionment.</p>
+      </div>
+      <div class="exec-point">
+        <div class="exec-dot"></div>
+        <p>Failure drivers are infrastructure gaps, data quality issues, and talent shortages — not fundamental technology limits.</p>
+      </div>
+      <div class="exec-point">
+        <div class="exec-dot"></div>
+        <p>AGI timelines have been pushed from 2027 to 2030+ as scaling challenges become apparent to the broader industry.</p>
+      </div>
+      <div class="exec-point">
+        <div class="exec-dot"></div>
+        <p>Organizations need 18–36 months for meaningful ROI and a full 3–5 years for genuine transformation at scale.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BIG STATS ── -->
+<div class="stats-bg">
+  <div style="max-width:1100px; margin:0 auto; padding-bottom:1rem;">
+    <div class="section-label">The Numbers Don't Lie</div>
+    <h2 class="section-title">The Scale of <em>AI Failure</em></h2>
+    <p class="section-body">BCG's study of 1,250 global companies reveals a stark reality: the GenAI Divide is real, growing, and deeply structural.</p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card danger">
+      <div class="stat-big">95%</div>
+      <div class="stat-card-label">Projects Never Reach Production</div>
+      <div class="stat-card-desc">Enterprise AI pilots fail before delivering real business value, trapped in endless cycles of proof-of-concept.</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-big">56%</div>
+      <div class="stat-card-label">CEOs Report Zero ROI</div>
+      <div class="stat-card-desc">More than half of chief executives see no measurable return on their significant AI investments.</div>
+    </div>
+    <div class="stat-card warn">
+      <div class="stat-big">83%</div>
+      <div class="stat-card-label">Hit Infrastructure Barriers</div>
+      <div class="stat-card-desc">Legacy systems, integration failures, and governance gaps block AI deployment before it can begin.</div>
+    </div>
+    <div class="stat-card success">
+      <div class="stat-big">5%</div>
+      <div class="stat-card-label">Achieve Substantial Value</div>
+      <div class="stat-card-desc">Only the "future-ready" top 5% of companies successfully scale AI to deliver 2x revenue growth.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BAR CHART ── -->
+<div style="background: #1A0840;">
+  <div class="chart-section">
+    <div class="section-label">Failure Analysis</div>
+    <h2 class="section-title">Root Causes of <em>AI Failure</em></h2>
+    <div class="chart-container">
+      <div class="bar-row">
+        <div class="bar-label">Projects Failing</div>
+        <div class="bar-track">
+          <div class="bar-fill red" style="width:95%">95%</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">CEOs: Zero ROI</div>
+        <div class="bar-track">
+          <div class="bar-fill orange" style="width:56%">56%</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Minimal Gains</div>
+        <div class="bar-track">
+          <div class="bar-fill amber" style="width:60%">60%</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Lack AI Strategy</div>
+        <div class="bar-track">
+          <div class="bar-fill orange" style="width:63%">63%</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Achieving Real Value</div>
+        <div class="bar-track">
+          <div class="bar-fill green" style="width:5%">5%</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:1rem; font-family:'Space Mono',monospace;">Sources: MIT Research (2025), PwC CEO Survey (2026), BCG Global AI Analysis</p>
+  </div>
+</div>
+
+<!-- ── ROOT CAUSES TABLE ── -->
+<div style="background: var(--purple-deep);">
+  <div class="table-section">
+    <div class="section-label">Deep Dive</div>
+    <h2 class="section-title">Root Causes <em>by the Numbers</em></h2>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Failure Factor</th>
+          <th>Impact</th>
+          <th>Affected</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Weak Infrastructure</td>
+          <td style="color:rgba(255,255,255,0.6)">Legacy system integration failures block deployment</td>
+          <td><span class="badge badge-red">83%</span></td>
+        </tr>
+        <tr>
+          <td>Data Quality Issues</td>
+          <td style="color:rgba(255,255,255,0.6)">Poor training data, governance gaps destroy outcomes</td>
+          <td><span class="badge badge-amber">30–50% budget</span></td>
+        </tr>
+        <tr>
+          <td>Talent Shortage</td>
+          <td style="color:rgba(255,255,255,0.6)">Only 22,000 high-end AI engineers globally available</td>
+          <td><span class="badge badge-red">Critical</span></td>
+        </tr>
+        <tr>
+          <td>Poor Output Quality</td>
+          <td style="color:rgba(255,255,255,0.6)">Cannot retain context, workflow misalignment</td>
+          <td><span class="badge badge-amber">60%</span></td>
+        </tr>
+        <tr>
+          <td>No Clear Strategy</td>
+          <td style="color:rgba(255,255,255,0.6)">37% success without strategy vs 80% with it</td>
+          <td><span class="badge badge-amber">63% lack one</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:1.5rem; font-family:'Space Mono',monospace;">Sources: EY US Research, MIT Frontline User Survey, Writer Enterprise AI Report (2025)</p>
+  </div>
+</div>
+
+<!-- ── HYPE CYCLE ── -->
+<div class="hype-section">
+  <div class="hype-inner">
+    <div class="section-label">Gartner Framework</div>
+    <h2 class="section-title">Where We Are: <em>The Trough</em></h2>
+    <p class="section-body" style="margin-bottom:0">Generative AI officially entered the Trough of Disillusionment in 2025. This is not failure — it's a necessary recalibration before the Plateau of Productivity.</p>
+    <div class="hype-chart">
+      <div class="hype-bar-wrap">
+        <div class="hype-bar" style="height:70px; background:linear-gradient(to top, rgba(122,43,203,0.3), rgba(122,43,203,0.6))"></div>
+        <div class="hype-bar-label"><strong>Innovation Trigger</strong>ChatGPT Era<br>2022</div>
+      </div>
+      <div class="hype-bar-wrap">
+        <div class="hype-bar" style="height:220px; background:linear-gradient(to top, #B7791F, var(--gold))"></div>
+        <div class="hype-bar-label"><strong>Peak of Inflated Expectations</strong>AGI Hype<br>2023–24</div>
+      </div>
+      <div class="hype-bar-wrap" style="position:relative">
+        <div class="hype-bar" style="height:90px; background:linear-gradient(to top, #9B2C2C, #E53E3E); position:relative">
+          <div class="here-badge">◄ WE ARE HERE</div>
+        </div>
+        <div class="hype-bar-label" style="color:var(--white)"><strong>Trough of Disillusionment</strong>Reality Check<br>2025–26</div>
+      </div>
+      <div class="hype-bar-wrap">
+        <div class="hype-bar" style="height:150px; background:linear-gradient(to top, rgba(255,255,255,0.1), rgba(255,255,255,0.25))"></div>
+        <div class="hype-bar-label"><strong>Slope of Enlightenment</strong>Building Right<br>2027–28</div>
+      </div>
+      <div class="hype-bar-wrap">
+        <div class="hype-bar" style="height:180px; background:linear-gradient(to top, #276749, #38A169)"></div>
+        <div class="hype-bar-label"><strong>Plateau of Productivity</strong>Real Returns<br>2029+</div>
+      </div>
+    </div>
+    <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); font-family:'Space Mono',monospace; text-align:center">Source: Gartner Hype Cycle for Artificial Intelligence (2025)</p>
+  </div>
+</div>
+
+<!-- ── COST SECTION ── -->
+<div style="background: #1A0840; padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Investment Reality</div>
+    <h2 class="section-title">The True Cost of <em>AI Implementation</em></h2>
+    <p class="section-body">Hidden costs are destroying ROI projections. Data preparation alone consumes 30–50% of total budget — before a single model is trained.</p>
+    <div class="cost-grid">
+      <div class="cost-card">
+        <div class="cost-label">Small Pilot Projects</div>
+        <div class="cost-range">$5K – $100K</div>
+        <div class="cost-desc">Limited scope, basic automation tasks. Rarely reach production at this budget.</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-label">Mid-Sized Deployments</div>
+        <div class="cost-range">$100K – $500K</div>
+        <div class="cost-desc">Predictive analytics, NLP applications. Real integration starts here.</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-label">Enterprise Scale</div>
+        <div class="cost-range">$500K – $3M+</div>
+        <div class="cost-desc">Full production systems, custom models. Where the 5% operate.</div>
+      </div>
+    </div>
+    <div style="background:rgba(229,62,62,0.07); border:1px solid rgba(229,62,62,0.2); border-radius:12px; padding:1.5rem 2rem; margin-top:1.5rem;">
+      <p style="font-size:0.9rem; color:rgba(255,255,255,0.75); line-height:1.7"><strong style="color:#FC8181">Hidden cost reality:</strong> Data preparation (30–50% of budget) + ongoing maintenance (15–30% annually) + talent ($120K–$180K per AI engineer/year). These costs are rarely factored into initial projections.</p>
+      <p style="font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:0.5rem; font-family:'Space Mono',monospace">Source: Riseup Labs Cost Analysis (2026), GO-Globe Budget Research</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── ROI TIMELINE ── -->
+<div style="background: var(--purple-deep); padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Patience Required</div>
+    <h2 class="section-title">ROI Timeline: <em>Why It Takes Time</em></h2>
+    <p class="section-body">The most damaging misconception in enterprise AI is expecting fast returns. Real ROI follows a well-documented 3-phase journey.</p>
+    <div class="roi-timeline">
+      <div class="roi-node">
+        <div class="roi-dot d1"></div>
+        <div class="roi-box">
+          <div class="roi-period">6–18 MONTHS</div>
+          <div class="roi-desc">Initial efficiency gains. Small wins. Process improvements. Not yet financial impact.</div>
+        </div>
+      </div>
+      <div class="roi-node">
+        <div class="roi-dot d2"></div>
+        <div class="roi-box">
+          <div class="roi-period">18–36 MONTHS</div>
+          <div class="roi-desc">Meaningful financial impact. Average 1.7x ROI for companies who reach this phase.</div>
+        </div>
+      </div>
+      <div class="roi-node">
+        <div class="roi-dot d3"></div>
+        <div class="roi-box">
+          <div class="roi-period">3–5 YEARS</div>
+          <div class="roi-desc">Enterprise ROI and competitive advantage. Top 5% see 2x+ revenue by 2028.</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:2rem; font-family:'Space Mono',monospace">Source: BCG Global Survey, Master of Code ROI Analysis (2026)</p>
+  </div>
+</div>
+
+<!-- ── AGI TIMELINE ── -->
+<div style="background: #1A0840; padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Moving Target</div>
+    <h2 class="section-title">AGI Timeline: <em>Pushed Again</em></h2>
+    <p class="section-body">Every year, AGI predictions slide further. Scaling laws face thermodynamic constraints — power, cooling, and chip supply are real physical limits.</p>
+    <table class="styled-table" style="margin-top:2.5rem">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Prediction</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2022–2023</td>
+          <td style="color:rgba(255,255,255,0.6)">"AGI by 2025" — Early peak optimism</td>
+          <td><span class="badge badge-red">MISSED</span></td>
+        </tr>
+        <tr>
+          <td>2024</td>
+          <td style="color:rgba(255,255,255,0.6)">"AGI by 2027" — Post-o1 release excitement</td>
+          <td><span class="badge badge-amber">REVISED</span></td>
+        </tr>
+        <tr>
+          <td>2025</td>
+          <td style="color:rgba(255,255,255,0.6)">"Perhaps 2030 or later" — Scaling limits evident</td>
+          <td><span class="badge badge-amber">CONSENSUS NOW</span></td>
+        </tr>
+        <tr>
+          <td>2026</td>
+          <td style="color:rgba(255,255,255,0.6)">Median: 2030–2033 among most expert researchers</td>
+          <td><span class="badge badge-gray">REALISTIC</span></td>
+        </tr>
+        <tr>
+          <td>Academic surveys</td>
+          <td style="color:rgba(255,255,255,0.6)">2047–2116 for conservative, rigorous estimates</td>
+          <td><span class="badge badge-gray">LONG-TERM</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="background:rgba(255,180,12,0.06); border:1px solid rgba(255,180,12,0.2); border-radius:12px; padding:1.25rem 1.75rem; margin-top:1.5rem">
+      <p style="font-size:0.9rem; color:rgba(255,255,255,0.75)"><strong style="color:var(--gold)">Reality:</strong> Reasoning models hit diminishing returns faster than expected. Scaling laws face thermodynamic constraints — power, cooling, and chip supply are hard physical limits.</p>
+      <p style="font-size:0.7rem; color:rgba(255,255,255,0.3); margin-top:0.5rem; font-family:'Space Mono',monospace">Sources: AI 2027 Report Update, LessWrong AGI Timeline Analysis, 80,000 Hours Podcast</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── LIMITATIONS ── -->
+<div style="background: var(--purple-deep); padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Current State</div>
+    <h2 class="section-title">AI Limitations <em>in 2026</em></h2>
+    <p class="section-body">AI is powerful and narrow. Understanding these real limitations prevents the over-investment and disappointment that leads to project abandonment.</p>
+  </div>
+  <div class="limits-grid">
+    <div class="limit-card">
+      <div class="limit-icon red">⚠️</div>
+      <h4 style="color:#FC8181">Technical Limitations</h4>
+      <ul>
+        <li>Weak cross-domain generalization</li>
+        <li>Limited causal reasoning</li>
+        <li>No long-term planning capability</li>
+        <li>Inherited bias from training data</li>
+      </ul>
+    </div>
+    <div class="limit-card">
+      <div class="limit-icon amber">⚡</div>
+      <h4 style="color:var(--gold)">Resource Constraints</h4>
+      <ul>
+        <li>High compute & energy demands</li>
+        <li>Dependence on quality data</li>
+        <li>Global shortage: 22K AI engineers</li>
+        <li>Power grid capacity limits</li>
+      </ul>
+    </div>
+    <div class="limit-card">
+      <div class="limit-icon orange">🔧</div>
+      <h4 style="color:#ED8936">Operational Barriers</h4>
+      <ul>
+        <li>Legacy system integration friction</li>
+        <li>Lack of interpretability</li>
+        <li>Hallucinations & error rates</li>
+        <li>Regulatory compliance gaps</li>
+      </ul>
+    </div>
+    <div class="limit-card">
+      <div class="limit-icon gray">🧠</div>
+      <h4 style="color:rgba(255,255,255,0.6)">Intelligence Gaps</h4>
+      <ul>
+        <li>No embodied, real-world intelligence</li>
+        <li>No independent goal formation</li>
+        <li>No intrinsic agency or consciousness</li>
+      </ul>
+    </div>
+  </div>
+  <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:2rem; font-family:'Space Mono',monospace; max-width:1100px; margin-left:auto; margin-right:auto">Source: The Strategy Stack AI State Analysis (2025), David Shapiro Substack</p>
+</div>
+
+<!-- ── SUCCESS FACTORS ── -->
+<div class="success-section">
+  <div class="success-inner">
+    <div class="section-label">The Winning Playbook</div>
+    <h2 class="section-title">The 5% Who Succeed: <em>What They Do</em></h2>
+    <p class="section-body">The separation between winners and losers isn't technology access — it's organizational readiness, strategy, and discipline.</p>
+    <div class="success-grid">
+      <div class="success-card">
+        <div class="success-card-num">80%</div>
+        <h4>Strategic Foundation</h4>
+        <p>Companies with a formal AI strategy succeed at 80% vs just 37% without one. The single biggest predictor of success.</p>
+      </div>
+      <div class="success-card">
+        <div class="success-card-num">40%</div>
+        <h4>Talent Investment</h4>
+        <p>Upskilling programs unlock 40% additional productivity. AI champions within departments drive adoption from inside.</p>
+      </div>
+      <div class="success-card">
+        <div class="success-card-num">CEO</div>
+        <h4>Executive Commitment</h4>
+        <p>CEO-led initiatives with board-level commitment are the defining difference. AI cannot succeed as an IT project alone.</p>
+      </div>
+      <div class="success-card">
+        <div class="success-card-num">↻</div>
+        <h4>Process Redesign</h4>
+        <p>Winners align AI with existing workflows rather than force-fitting technology onto broken processes.</p>
+      </div>
+    </div>
+    <div class="success-result-bar">
+      <div class="result-item">
+        <div class="result-num">1.7×</div>
+        <div class="result-label">Revenue Growth</div>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-item">
+        <div class="result-num">3.6×</div>
+        <div class="result-label">Total Shareholder Return</div>
+      </div>
+      <div class="result-divider"></div>
+      <div class="result-item">
+        <div class="result-num">31%</div>
+        <div class="result-label">Cost Savings in Core Ops</div>
+      </div>
+      <div class="result-divider"></div>
+      <div style="flex:1; min-width:200px">
+        <p style="font-size:0.8rem; color:rgba(255,255,255,0.5); line-height:1.6">Results achieved by "future-ready" top 5% of companies with formal strategy, talent pipelines, and governance in place.</p>
+      </div>
+    </div>
+    <p style="font-size:0.75rem; color:rgba(255,255,255,0.3); margin-top:1rem; font-family:'Space Mono',monospace">Source: BCG Future-Ready Companies Analysis, Writer Enterprise Survey</p>
+  </div>
+</div>
+
+<!-- ── MYTHS ── -->
+<div style="background: var(--purple-deep); padding: 5rem 2rem;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-label">Debunking</div>
+    <h2 class="section-title">AI Myths <em>vs Reality</em></h2>
+    <p class="section-body">The narratives driving poor investment decisions. Knowing these separates strategic thinkers from hype followers.</p>
+  </div>
+  <div class="myths-grid">
+    <div class="myth-row">
+      <div class="myth-side myth">
+        <div class="myth-tag">✗ MYTH</div>
+        <div class="myth-text">"AGI is 2–3 years away"</div>
+      </div>
+      <div class="myth-side reality">
+        <div class="reality-tag">✓ REALITY</div>
+        <div class="reality-text">Consensus now sits at 2030–2033 minimum, possibly decades. Scaling limits are real and physical.</div>
+      </div>
+    </div>
+    <div class="myth-row">
+      <div class="myth-side myth">
+        <div class="myth-tag">✗ MYTH</div>
+        <div class="myth-text">"AI will solve everything"</div>
+      </div>
+      <div class="myth-side reality">
+        <div class="reality-tag">✓ REALITY</div>
+        <div class="reality-text">95% of pilots fail. Success requires strategy, process redesign, patience, and organizational readiness.</div>
+      </div>
+    </div>
+    <div class="myth-row">
+      <div class="myth-side myth">
+        <div class="myth-tag">✗ MYTH</div>
+        <div class="myth-text">"Quick ROI is guaranteed"</div>
+      </div>
+      <div class="myth-side reality">
+        <div class="reality-tag">✓ REALITY</div>
+        <div class="reality-text">56% of CEOs see zero ROI. Real returns take 18–36 months minimum, with full transformation at 3–5 years.</div>
+      </div>
+    </div>
+    <div class="myth-row">
+      <div class="myth-side myth">
+        <div class="myth-tag">✗ MYTH</div>
+        <div class="myth-text">"AI will replace all workers"</div>
+      </div>
+      <div class="myth-side reality">
+        <div class="reality-tag">✓ REALITY</div>
+        <div class="reality-text">The augmentation model dominates. Only 17% use AI gains for headcount reduction. Most companies use it to do more with the same team.</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,180,12,0.07); border:1px solid rgba(255,180,12,0.25); border-radius:12px; padding:1.5rem 2rem; margin-top:1.5rem; max-width:1100px; margin-left:auto; margin-right:auto">
+    <p style="font-size:0.95rem; color:rgba(255,255,255,0.8); line-height:1.7"><strong style="color:var(--gold)">Key Insight:</strong> AI isn't failing due to technical capability — it's failing due to unrealistic expectations, poor infrastructure, and lack of organizational readiness. Fix the org, then deploy the tech.</p>
+  </div>
+</div>
+
+<!-- ── MATURITY MATRIX ── -->
+<div class="matrix-section">
+  <div class="matrix-inner">
+    <div class="section-label">Self-Assessment</div>
+    <h2 class="section-title">Maturity Matrix: <em>Where Are You?</em></h2>
+    <p class="section-body">Two axes — organizational readiness and investment level — determine your AI trajectory. Most companies are stuck in the top-left quadrant.</p>
+    <div class="matrix-grid">
+      <div class="matrix-cell q1">
+        <div class="mc-pct">60% of companies</div>
+        <h4>Experimentation</h4>
+        <p>Low investment, low readiness. Scattered pilots without a clear strategy. Stuck in permanent proof-of-concept mode.</p>
+      </div>
+      <div class="matrix-cell q2">
+        <div class="mc-pct">35% of companies</div>
+        <h4>Scaling Struggles</h4>
+        <p>High investment, low readiness. Money spent but infrastructure gaps cause repeated failures. Frustrating and costly.</p>
+      </div>
+      <div class="matrix-cell q3">
+        <div class="mc-pct">Rare positioning</div>
+        <h4>Strategic Foundation</h4>
+        <p>Low investment, high readiness. Smart planning phase with a clear strategy. Well-positioned for controlled scaling.</p>
+      </div>
+      <div class="matrix-cell q4">
+        <div class="mc-pct" style="animation:pulse 2s infinite">Top 5%</div>
+        <h4 style="color:#68D391">Future-Ready ✦</h4>
+        <p>High investment, high readiness. Formal strategy, developed talent, governance frameworks. Achieving 2× returns.</p>
+      </div>
+    </div>
+    <div class="matrix-axes">
+      <div class="axis-label">Y-AXIS → Organizational Readiness (Strategy, Talent, Infrastructure)</div>
+      <div class="axis-label">X-AXIS → Investment Level</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ROADMAP ── -->
+<div style="background: #1A0840;">
+  <div class="roadmap-section">
+    <div class="section-label">Action Plan</div>
+    <h2 class="section-title">Practical <em>Recommendations</em></h2>
+    <p class="section-body">The six principles that separate the 5% who succeed from the 95% who fail. Implement in order — sequence matters.</p>
+    <div class="roadmap-steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h4>Set Realistic Timelines</h4>
+        <p>Expect 18–36 months for meaningful ROI. Plan for a 3–5 year transformation horizon from day one.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h4>Build Foundation First</h4>
+        <p>Invest 30–50% of budget in data quality. Upgrade infrastructure and governance before deploying models.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h4>Develop Strategy</h4>
+        <p>Formal AI strategy increases success from 37% to 80%. Executive sponsorship is non-negotiable.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">04</div>
+        <h4>Invest in Talent</h4>
+        <p>Upskilling unlocks 40% additional productivity. Identify AI champions across every department.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">05</div>
+        <h4>Start Small, Scale Smart</h4>
+        <p>Pilot with high-value workflows. Prove ROI before expanding. Avoid the trap of scattered experiments.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">06</div>
+        <h4>Embrace the Trough</h4>
+        <p>Expect the disappointment phase. Use it to learn, iterate, and prepare for the Productivity Plateau ahead.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONCLUSION ── -->
+<div class="conclusion-section">
+  <div class="conclusion-inner">
+    <div class="section-label" style="text-align:center; margin-bottom:1.5rem">The Bottom Line</div>
+    <div class="conclusion-tagline">AI is not failing.<br><span>Our expectations are.</span></div>
+    <p class="conclusion-body">We are in the necessary Trough of Disillusionment — this is recalibration, not collapse. The technology is real. The opportunity is real. What isn't real is the timeline most organizations are working to.</p>
+    <div class="conclusion-points">
+      <div class="conclusion-point">
+        <p>We're in the Trough of Disillusionment — a necessary recalibration, not failure. Every transformative technology has passed through this valley.</p>
+      </div>
+      <div class="conclusion-point">
+        <p>Success requires patience: 18–36 months for ROI, 3–5 years for real transformation. Organizations who understand this will outlast those who don't.</p>
+      </div>
+      <div class="conclusion-point">
+        <p>The technology is powerful but narrow. AGI is 2030+ at the earliest — possibly decades away. Current AI is a tool, not a transformation engine on its own.</p>
+      </div>
+      <div class="conclusion-point">
+        <p>Winners invest in strategy, talent, and infrastructure — not just tools. The 5% who succeed didn't buy better software. They built better organizations.</p>
+      </div>
+    </div>
+    <div class="final-line">The race isn't to deploy fastest. It's to deploy smartest.</div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <p>Community A.I. Meetup • February 2026 • AI Reality Check Newsletter</p>
+  <p style="margin-top:0.5rem">Sources: MIT Research · BCG Global Survey · PwC CEO Survey · Gartner Hype Cycle · Multiple Industry Reports (2025–2026)</p>
+</div>
+
+</body>
+</html>
